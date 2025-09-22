@@ -1,0 +1,373 @@
+/* --- Google Fonts --- */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Open+Sans:wght@400;600&display=swap');
+
+/* --- CSS Variables & Global Reset --- */
+:root {
+    --primary-color: #007BFF;   /* Vibrant Blue */
+    --secondary-color: #1D3557; /* Deep Navy */
+    --accent-color: #E63946;    /* Bold Red */
+    --bg-color: #F1FAEE;        /* Light Mint Cream */
+    --text-color: #4A4A4A;      /* Dark Gray */
+    --white: #FFFFFF;
+    --border-color: #dee2e6;
+    --shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Open Sans', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    font-size: 16px;
+}
+
+/* --- Layout & Typography --- */
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
+h1, h2, h3 {
+    font-family: 'Poppins', sans-serif;
+    color: var(--secondary-color);
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+h1 { font-size: clamp(2.5rem, 5vw, 3.5rem); }
+h2 { font-size: clamp(2rem, 4vw, 2.75rem); }
+h3 { font-size: 1.35rem; }
+
+p { margin-bottom: 1rem; }
+
+a {
+    color: var(--primary-color);
+    text-decoration: none;
+    transition: var(--transition);
+}
+a:hover { color: var(--secondary-color); }
+
+.section-title {
+    text-align: center;
+    margin-bottom: 3rem;
+    position: relative;
+}
+.section-title::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 4px;
+    background-color: var(--accent-color);
+    margin: 0.5rem auto 0;
+    border-radius: 2px;
+}
+
+/* --- Header & Navigation --- */
+.site-header {
+    background: var(--white);
+    box-shadow: var(--shadow);
+    padding: 1rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.site-logo {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    font-size: 1.5rem;
+    color: var(--secondary-color);
+}
+.main-navigation ul {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+}
+.main-navigation a {
+    font-weight: 600;
+    color: var(--secondary-color);
+    padding: 0.5rem 0;
+    position: relative;
+}
+.main-navigation a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--primary-color);
+    transition: var(--transition);
+}
+.main-navigation a:hover::after,
+.main-navigation a.active::after {
+    width: 100%;
+}
+
+/* --- CSS-Only Mobile Navigation --- */
+.nav-toggle-checkbox { display: none; }
+.nav-toggle-label {
+    display: none;
+    cursor: pointer;
+    width: 30px;
+    height: 30px;
+    position: relative;
+}
+.nav-toggle-label span,
+.nav-toggle-label span::before,
+.nav-toggle-label span::after {
+    display: block;
+    background: var(--secondary-color);
+    height: 3px;
+    width: 100%;
+    border-radius: 2px;
+    position: absolute;
+    transition: all 0.3s ease-in-out;
+}
+.nav-toggle-label span::before {
+    content: '';
+    top: -8px;
+}
+.nav-toggle-label span::after {
+    content: '';
+    top: 8px;
+}
+
+/* --- Hero Section --- */
+.hero {
+    background: linear-gradient(rgba(29, 53, 87, 0.7), rgba(29, 53, 87, 0.7)), url('https://images.unsplash.com/photo-1547234935-80c714ee5349?q=80&w=2070&auto=format&fit=crop') no-repeat center center/cover;
+    color: var(--white);
+    text-align: center;
+    padding: 6rem 0;
+}
+.hero-title {
+    color: var(--white);
+    margin-bottom: 1rem;
+}
+.hero-subtitle {
+    font-size: 1.15rem;
+    max-width: 600px;
+    margin: 0 auto 2rem;
+    opacity: 0.9;
+}
+
+/* --- Buttons --- */
+.btn {
+    display: inline-block;
+    padding: 0.8rem 2rem;
+    border: none;
+    border-radius: 50px;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: var(--transition);
+}
+.btn-primary {
+    background: var(--primary-color);
+    color: var(--white);
+}
+.btn-primary:hover {
+    background: var(--secondary-color);
+    transform: translateY(-3px);
+}
+.btn-secondary {
+    background: var(--accent-color);
+    color: var(--white);
+}
+.btn-secondary:hover {
+    background: #c21a25;
+    transform: translateY(-3px);
+}
+
+/* --- Featured Tours --- */
+.featured-tours {
+    padding: 4rem 0;
+}
+.tours-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+.tour-card {
+    background: var(--white);
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    transition: var(--transition);
+}
+.tour-card:hover {
+    transform: translateY(-8px);
+}
+.tour-card-image {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+.tour-card-content {
+    padding: 1.5rem;
+}
+.tour-card-title {
+    margin-bottom: 0.5rem;
+}
+.tour-card-description {
+    margin-bottom: 1.5rem;
+    color: #6c757d;
+}
+
+/* --- CTA Section --- */
+.cta-section {
+    background: var(--secondary-color);
+    color: var(--white);
+    padding: 4rem 0;
+    text-align: center;
+}
+.cta-section h2 {
+    color: var(--white);
+}
+.cta-section a {
+    color: var(--accent-color);
+    font-weight: bold;
+}
+.cta-section p {
+    max-width: 700px;
+    margin: 0 auto 2rem;
+    opacity: 0.9;
+}
+
+/* --- Static & Article Pages --- */
+.page-header {
+    padding: 3rem 0;
+    background-color: var(--white);
+    text-align: center;
+    margin-bottom: 3rem;
+}
+.page-content {
+    background-color: var(--white);
+    padding: 2.5rem;
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+    max-width: 800px;
+    margin: 0 auto 3rem;
+}
+.page-content h2, .page-content h3 {
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+}
+.page-content ul {
+    list-style-position: inside;
+    padding-left: 1rem;
+}
+.itinerary-day {
+    border-left: 3px solid var(--primary-color);
+    padding-left: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+.itinerary-day h3 {
+    margin-top: 0;
+}
+.tour-booking-cta {
+    background-color: var(--bg-color);
+    padding: 2rem;
+    margin: 2rem -2.5rem -2.5rem;
+    border-bottom-left-radius: 8px;
+    border-bottom-right-radius: 8px;
+    text-align: center;
+}
+.tour-booking-cta h2 {
+    border: none;
+}
+
+/* --- Footer --- */
+.site-footer {
+    background: var(--secondary-color);
+    color: rgba(255, 255, 255, 0.7);
+    padding: 2rem 0;
+    margin-top: 4rem;
+}
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+.footer-nav {
+    list-style: none;
+    display: flex;
+    gap: 1.5rem;
+}
+.footer-nav a {
+    color: rgba(255, 255, 255, 0.7);
+}
+.footer-nav a:hover {
+    color: var(--white);
+}
+
+/* --- Responsive Design --- */
+@media (max-width: 768px) {
+    .nav-toggle-label {
+        display: block;
+    }
+    .main-navigation {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: var(--white);
+        box-shadow: 0 10px 10px rgba(0,0,0,0.05);
+    }
+    .main-navigation ul {
+        flex-direction: column;
+        gap: 0;
+    }
+    .main-navigation li {
+        width: 100%;
+        border-top: 1px solid var(--border-color);
+    }
+    .main-navigation a {
+        display: block;
+        padding: 1rem 1.5rem;
+        width: 100%;
+    }
+    .main-navigation a::after {
+        display: none;
+    }
+    .nav-toggle-checkbox:checked ~ .main-navigation {
+        display: block;
+    }
+    .nav-toggle-checkbox:checked + .nav-toggle-label span {
+        background: transparent;
+    }
+    .nav-toggle-checkbox:checked + .nav-toggle-label span::before {
+        transform: rotate(45deg);
+        top: 0;
+    }
+    .nav-toggle-checkbox:checked + .nav-toggle-label span::after {
+        transform: rotate(-45deg);
+        top: 0;
+    }
+
+    .footer-content {
+        flex-direction: column;
+        text-align: center;
+    }
+}
